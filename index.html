@@ -7,9 +7,12 @@
 <meta name="description" content="袁思琪的唱片作品集，收录影像、视觉、游戏、AI 产品、品牌策划、广告投放和摄影等 19 个项目。">
 <title>Raysuki · 袁思琪的唱片作品集</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="wall.css">
-<script src="works.js" defer></script>
-<script src="wall.js" defer></script>
+<link rel="preload" href="assets/fast/jackets.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fast/portrait.webp" as="image">
+<link rel="preload" href="assets/room.webp" as="image">
+<link rel="stylesheet" href="wall.css?v=fast1">
+<script src="works.js?v=fast1" defer></script>
+<script src="wall.js?v=fast1" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -72,7 +75,7 @@
 </main>
 </div>
 <dialog id="sheet" aria-label="作品集"><div class="sheetbar"><div id="crumb"></div><button class="close" id="close" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div><div id="paper" tabindex="-1"></div><footer id="entrybar"><a href="portfolio.pdf" download="袁思琪-个人作品集.pdf"><svg><use href="#i-download"/></svg>下载作品集 PDF</a><button class="action" id="enter">进入作品集 <svg><use href="#i-next"/></svg></button></footer></dialog>
-<dialog id="light" aria-label="查看大图"><button id="lightClose" class="close" aria-label="关闭大图"><svg><use href="#i-x"/></svg></button><div class="zoomed"></div><div class="pager"><button id="before" aria-label="上一张图"><svg class="flip"><use href="#i-next"/></svg></button><span></span><button id="after" aria-label="下一张图"><svg><use href="#i-next"/></svg></button></div></dialog>
+<dialog id="light" aria-label="查看大图"><button id="lightClose" class="close" aria-label="关闭大图"><svg><use href="#i-x"/></svg></button><a id="rawPhoto" target="_blank" rel="noopener" hidden>查看原图 ↗</a><div class="zoomed"></div><span id="quality" role="status"></span><div class="pager"><button id="before" aria-label="上一张图"><svg class="flip"><use href="#i-next"/></svg></button><span></span><button id="after" aria-label="下一张图"><svg><use href="#i-next"/></svg></button></div></dialog>
 <div id="toast" role="status"></div>
 <audio id="song" src="assets/room.mp3" preload="none" loop></audio>
 <noscript><a href="portfolio.pdf">下载袁思琪的个人作品集 PDF</a></noscript>

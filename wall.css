@@ -135,7 +135,9 @@ h1,h2,h3,h4,p,figure{margin:0}
 #centerName:hover{color:#b6396a}
 
 
-.illustration{position:absolute;inset:0;z-index:-1;transform:scale(1.012);background-repeat:no-repeat;background-size:300% 200%}
+.illustration{position:absolute;inset:0;z-index:-1;transform:scale(1.012);background-repeat:no-repeat;background-size:500% 400%;background-image:url(assets/fast/jackets.webp)}
+.art .illustration img{z-index:auto;opacity:0;transition:opacity .15s linear}
+.art .illustration img.ready{opacity:1}
 .art .imprint{position:absolute;bottom:4.8%;left:5%;font:italic 7.1cqw/.97 Instrument,serif;letter-spacing:-.026em;color:white;text-shadow:0 .25cqw .9cqw #0005}
 .imprint svg{width:2.9cqw;height:2.9cqw;vertical-align:top;margin-left:.5cqw}
 .art .print,.art[data-id=canva] .print{color:#fff;font-size:2.75cqw;filter:drop-shadow(0 1px 1px #0003)}
@@ -431,7 +433,7 @@ a.honor:hover>span:nth-child(2){color:#ac376d}
 .galleryHead{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:28px}
 .galleryHead p{margin-top:12px;font-size:16px;font-weight:600;color:#67616c}
 .photoRow{display:grid;grid-template-columns:var(--cols);column-gap:clamp(14px,1.55vw,26px);margin-bottom:28px}
-.photograph figure>div{border-radius:2px;background:#eceaed}
+.photograph figure>div{border-radius:2px;background:#eceaed center/100% 100% no-repeat}
 .photograph img{max-height:none;height:auto;transition:filter .42s}
 .photograph:hover img{transform:none;filter:brightness(1.04)}
 .photograph figcaption{font-size:14px;line-height:1.6;margin-top:9px;color:#514e55;text-align:left}
@@ -454,3 +456,10 @@ a.honor:hover>span:nth-child(2){color:#ac376d}
 }
 @media(max-height:650px){.detail aside{position:static}}
 
+
+.zoomed .largePhoto{width:min(var(--width),100%,calc((100dvh - 136px)*var(--ratio)));height:auto;flex:none;background-position:center;background-size:cover}
+.zoomed .largePhoto.large{width:var(--width);height:auto}
+#rawPhoto,#quality{position:absolute;left:4vw;top:23px;line-height:20px;font-weight:600;font-size:14px}
+#rawPhoto:hover{color:var(--pink)}
+#quality{left:50%;transform:translateX(-50%);color:#efebf4;font-size:13px;pointer-events:none}
+@media(max-width:600px){#quality{top:auto;bottom:76px;max-width:92%;width:max-content;text-align:center;background:#141418de;border-radius:14px;padding:3px 10px}#quality:empty{display:none}}
