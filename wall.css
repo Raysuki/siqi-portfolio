@@ -5,6 +5,7 @@
 @font-face{font-family:"Shelf Song";src:url(assets/shelf-song.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#19181f;--pink:#ff78aa;--ease:cubic-bezier(.22,.78,.22,1);--dim:#6c6975;--tint:#eae7f5;--font:Manrope,"PingFang SC","Microsoft Yahei UI","Microsoft Yahei",system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace;--d:35vh;--lh:76vh;--focus:#b93976;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;background:#f2effe}
 button,a{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;background:none;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
@@ -15,7 +16,7 @@ svg.icons,.sr{position:absolute;width:1px;height:1px;clip-path:inset(100%);overf
 h1,h2,h3,h4,p,figure{margin:0}
 [hidden]{display:none!important}
 .flip{transform:scaleX(-1)}
-#studio{position:relative;width:100%;height:100%;isolation:isolate;user-select:none;--ctl:clamp(40px,5.7vh,66px);--small:clamp(13px,1.55vh,18px)}
+#studio{position:relative;width:100%;height:100%;height:100dvh;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);isolation:isolate;user-select:none;--ctl:clamp(40px,5.7vh,66px);--small:clamp(13px,1.55vh,18px)}
 .set,.set div{position:absolute;pointer-events:none}
 .set{inset:0;z-index:-1;overflow:hidden;background:#f3f0ff}
 .set div{width:var(--rw);left:calc(50% - var(--rw)*.47);background-image:url(assets/room.webp);background-repeat:no-repeat}
@@ -160,9 +161,12 @@ h1,h2,h3,h4,p,figure{margin:0}
 .stack .wallmeta{bottom:7%}
 .stack #centerName{min-width:64%;font-size:clamp(16px,2.9vw,26px)}
 .stack #shelf{left:53.5%}
-#studio.phone{--small:13px;--ctl:clamp(39px,5.6vh,49px)}
+/* The top of room.webp includes a ceiling. In portrait show the wall from
+   source row 105 to the existing join at row 635 instead of stretching it. */
+.phone .high{background-size:100% 253%;background-position:50% 12.95%}
+#studio.phone{--small:13px;--ctl:clamp(39px,5.6dvh,49px)}
 .phone .toplinks{gap:13px}
-.phone #views{top:calc(50% + clamp(27px,4.1vh,46px));padding:2px;font-size:13px}
+.phone #views{top:calc(100% + clamp(8px,1.6dvh,16px));padding:2px;font-size:13px}
 .phone #views button{width:6.8em;height:2.36em}
 .phone #views i{height:calc(100% - 4px);left:2px;width:calc((100% - 4px)/3)}
 .phone #mast{padding:0 1.5%}
@@ -174,12 +178,12 @@ h1,h2,h3,h4,p,figure{margin:0}
  #rack .spine,#rack .bookend{justify-content:center;font-size:clamp(7px,calc(.139*var(--sh)),11px);gap:4px}
 }
 
-.phone .lineup{gap:7vw;margin-top:2.2vh}
+.phone .lineup{gap:7vw;margin-top:2.2dvh}
 .phone .track{font-size:12px}
-.phone #captions h2{font-size:clamp(19px,min(6.4vw,3.28vh),29px)}
+.phone #captions h2{font-size:clamp(19px,min(6.4vw,3.28dvh),29px)}
 .phone .controls{gap:2.6vw}
 .phone .wallmeta{width:96%;gap:1.1em}
-.phone .stack,.phone .player{gap:clamp(12px,2.2vh,24px)}
+.phone .player{gap:clamp(12px,2.2dvh,24px)}
 .phone #tip{display:none}
 @media(min-aspect-ratio:109/100) and (max-height:630px){
  #studio{--small:12px;--ctl:clamp(31px,6.3vh,42px)}
@@ -209,7 +213,7 @@ h1,h2,h3,h4,p,figure{margin:0}
  .phone .spine{padding-block:.3em}
  .phone .spine span{letter-spacing:.035em}
 }
-@media(max-height:650px) and (orientation:portrait){.phone .track{display:none}.phone .lineup{margin-top:1.2vh}.phone .player{gap:10px}.phone #views{top:calc(50% + 18px)}}
+@media(max-height:650px) and (orientation:portrait){.phone .track{display:none}.phone .lineup{margin-top:1.2dvh}.phone .player{gap:10px}.phone #views{top:calc(100% + 6px)}}
 dialog{margin:auto;color:var(--ink);padding:0;border:0;overflow:hidden;max-height:100%;max-width:100%}
 dialog::backdrop{background:rgb(17 14 26/.432);backdrop-filter:blur(15px)}
 #sheet{background:#f9f9f9;width:min(1190px,91vw);height:min(86dvh,1050px);border-radius:22px;box-shadow:0 26px 110px #19091d40;--pad:clamp(28px,4vw,62px);--ctl:46px}
@@ -361,8 +365,15 @@ aside p{margin:19px 0}
 .identity{display:flex;align-items:center;gap:clamp(23px,2.2vw,36px);margin:clamp(18px,3.2vh,32px) 0 22px}
 /* The embedded portrait has a large transparent margin around the circular photo. */
 .portrait{position:relative;flex:none;width:clamp(130px,11.4vw,160px);padding:5px;border-radius:50%;background:white;box-shadow:0 6px 18px #2c0a251a,0 1px 2px #2c0a2510}
-.portrait span{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:50%;background:#efeef5}
-.portrait img{position:absolute;left:50%;top:50%;width:176%;max-width:none;height:auto;transform:translate(-51.75%,-46.9%)}
+/* The frame reserves a square before the file loads, even in a flex/grid
+   auto track. The image keeps its natural proportions inside that frame. */
+.portrait span{position:relative;display:block;width:100%;overflow:hidden;border-radius:50%;background:#efeef5;isolation:isolate}
+.portrait span::before{display:block;content:"";padding-top:100%}
+.portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:translate(-3.08%,5.78%) scale(1.76)}
+/* A browser with the earlier, independently cached About template. */
+.bioImg{position:relative;align-self:center}
+.bioImg img{width:100%;height:auto;display:block;object-fit:contain}
+.bioImg span{display:none}
 .portrait svg{position:absolute;width:25%;height:25%;right:0;bottom:2%;color:var(--pink);transform:rotate(18deg);filter:drop-shadow(0 1px 1px #ffffffc9)}
 .identity h3{font-size:clamp(27px,2.6vw,41px);letter-spacing:-.046em;line-height:1.25}
 .identity i{font:italic clamp(22px,2.2vw,31px)/1.13 Instrument,serif;color:#645c69}

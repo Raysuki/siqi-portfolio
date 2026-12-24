@@ -135,23 +135,34 @@ function fit(){
  studio.classList.toggle('stack',stack);studio.classList.toggle('phone',phone);
  const rw=stack?Math.max(w*1.28,Math.min(w*1.46,h*1.24)):Math.max(w*1.155,Math.min(h*1.88,w*1.37));
  const rh=rw*(1340/2400);
- const lh=h-Math.min(rh*.254,h*(stack?.196:.217));
+ const safe=phone?getComputedStyle(studio):null;
+ const topInset=phone?(parseFloat(safe.getPropertyValue('--safe-top'))||0):0;
+ const bottomInset=phone?(parseFloat(safe.getPropertyValue('--safe-bottom'))||0):0;
+ const lh=h-Math.max(bottomInset,Math.min(rh*.254,h*(stack?.196:.217)));
  const seam=lh-rh*(993/1340-.474);
  const header=Math.min(w*(phone?.927:stack?.824:.80),rw*.563);
- const headY=Math.max(stack?38:28,Math.min(h*.15,Math.max(seam,0)*.146+Math.min(h*.079,56)));
+ // Anchor the header to the visible viewport, never to the height of the room.
+ const headY=phone?topInset+Math.max(27,Math.min(h*.046,40)):Math.max(stack?38:28,Math.min(h*.15,Math.max(seam,0)*.146+Math.min(h*.079,56)));
  const sh=phone?Math.min(h*.124,w*.277):Math.min(lh*.182,rw*.14,stack?h*.13:h*.151);
  const sw=phone?w*.89:Math.min(rw*.495,sh*6.5,w*.74);
- const availY=headY+(phone?Math.min(h*.096,78):stack? h*.045 : Math.min(h*.056,48));
+ const availY=phone?headY+Math.max(68,Math.min(82,h*.105)):headY+(stack?h*.045:Math.min(h*.056,48));
  const endY=lh-sh*1.16;
  const d=stack?Math.min(w*.465,(endY-availY)*.587):Math.min(header*.326,(endY-availY)*.901,h*.375);
- const mid=availY+(endY-availY)*.489;
+ const mid=availY+(endY-availY)*(phone?.50:.489);
  cw=Math.min(header*(stack?.31:.153),d*(stack?.615:.475));
  const css={'--headW':header,'--headY':headY,'--seam':seam,'--rw':rw,'--rh':rh,'--mid':mid,'--lh':lh,'--sh':sh,'--shelfW':sw,'--d':d,'--cw':cw,'--available':endY-availY};
  for(let [key,v] of Object.entries(css))studio.style.setProperty(key,v+'px');
  if(phone)studio.style.setProperty('--headW',(w*.914)+'px');
  row();hideTip();revealSpine(pos);
 }
-window.addEventListener('resize',()=>{cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(fit)});
+function scheduleFit(){
+ cancelAnimationFrame(layoutFrame);
+ layoutFrame=requestAnimationFrame(fit);
+}
+window.addEventListener('resize',scheduleFit);
+window.addEventListener('pageshow',scheduleFit);
+window.visualViewport?.addEventListener('resize',scheduleFit);
+if('ResizeObserver' in window)new ResizeObserver(scheduleFit).observe(studio);
 function projectTitle(p){
  return p.id==='shining'?'<span>游戏广告投放</span><span>与数据分析</span>':esc(p.type);
 }
@@ -315,7 +326,7 @@ function awardsPage(){
  }).join('')+'</div></section>').join('');
 }
 function portraitMarkup(){
- return '<div class="portrait"><span><img decoding="async" fetchpriority="high" width="900" height="953" src="'+fast('portrait')+'" alt="袁思琪"></span>'+icon('star')+'</div>';
+ return '<div class="portrait"><span><img decoding="async" fetchpriority="high" src="'+fast('portrait')+'" alt="袁思琪"></span>'+icon('star')+'</div>';
 }
 function welcomePage(){
  return '<div class="welcome"><section class="entryBio"><h2 class="display">关于我 <em>About</em></h2>'+
