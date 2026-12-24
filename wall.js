@@ -314,9 +314,12 @@ function awardsPage(){
  return '<'+tag+link+' class="honor">'+(item?art(byId(item)):'<span class="awardStar">'+icon('star')+'</span>')+'<span>'+esc(title)+(repo?' <small>GitHub ↗</small>':'')+'</span><b>'+esc(prize)+'</b></'+tag+'>';
  }).join('')+'</div></section>').join('');
 }
+function portraitMarkup(){
+ return '<div class="portrait"><span><img decoding="async" fetchpriority="high" width="900" height="953" src="'+fast('portrait')+'" alt="袁思琪"></span>'+icon('star')+'</div>';
+}
 function welcomePage(){
  return '<div class="welcome"><section class="entryBio"><h2 class="display">关于我 <em>About</em></h2>'+
- '<div class="identity"><div class="portrait"><span><img decoding="async" fetchpriority="high" width="900" height="953" src="'+fast('portrait')+'" alt="袁思琪"></span>'+icon('star')+'</div><div><h3>袁思琪</h3><i>Siqi Yuan</i></div></div>'+
+ '<div class="identity">'+portraitMarkup()+'<div><h3>袁思琪</h3><i>Siqi Yuan</i></div></div>'+
  '<p class="school">中国传媒大学 · 计算广告实验班</p>'+
  '<p>我在本科阶段主修数据科学和广告学，学习品牌传播、数字营销和机器学习。课余时间，我自学了航拍、剪辑、三维建模、MMD 和游戏开发。</p>'+
  '<div class="scores"><span><b>3.82</b> / 4.00　GPA</span><span><b>91</b>　均分</span></div>'+
@@ -324,11 +327,11 @@ function welcomePage(){
  '<section class="entryAwards">'+awardsPage()+'</section></div>';
 }
 function aboutPage(){
- return '<div class="about"><div class="bioImg"><img decoding="async" fetchpriority="high" width="900" height="953" src="'+fast('portrait')+'" alt="袁思琪"><span>'+icon('star')+'</span></div><div class="bio">'+heading('袁思琪','Siqi Yuan')+
+ return '<div class="about">'+portraitMarkup()+'<div class="bio">'+heading('袁思琪','Siqi Yuan')+'<div class="bioDetails">'+
  '<p>我在中国传媒大学计算广告实验班读本科。在校期间，我主修数据科学和广告学相关课程，包括品牌传播、数字营销和机器学习等。</p><p>课余时间，我自学了航拍、剪辑、三维建模、MMD 和游戏开发，也在持续探索更多新领域。</p><p>我并非艺术专业出身，作品还有不足，感谢各位老师的包涵与指教。</p>'+
  '<div class="scores"><span><b>3.82</b> / 4.00　GPA</span><span><b>91</b>　均分</span></div>'+
  '<dl><dt>影像与设计</dt><dd>Photoshop、After Effects、Premiere Pro、Lightroom、Blender、剪映</dd><dt>AI 与数据</dt><dd>ChatGPT、Claude、Gemini、DeepSeek、Dify、SPSS、R</dd><dt>游戏开发</dt><dd>Unity、Godot、PlayKit</dd></dl>'+
- '<div class="bar-actions">'+pdflink()+github()+'<a href="#awards">获奖经历</a><a href="#contact">联系我</a></div></div></div>';
+ '<div class="bar-actions">'+pdflink()+github()+'<a href="#awards">获奖经历</a><a href="#contact">联系我</a></div></div></div></div>';
 }
 function contactPage(){
  return '<div class="contact">'+heading('联系我','Contact')+mailButton()+'<div class="bar-actions">'+pdflink()+outside('GitHub','https://github.com/Raysuki')+'</div></div>';
